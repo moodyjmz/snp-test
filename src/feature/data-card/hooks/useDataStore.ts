@@ -1,8 +1,8 @@
 // hook for data store service
 
 import { useEffect, useState } from 'react';
-import type { DataStoreCard } from '../../types/data-store';
-import { DataStoreService } from '../../service/DataStore';
+import type { CreateDataStoreCard, DataStoreCard } from '../../../types/data-store';
+import { DataStoreService } from '../../../services/DataStore';
 // these paths would be better added to a path alias in a larger project
 
 // would be used in components to access the data store service
@@ -30,10 +30,10 @@ export const useDataStore = () => {
     useEffect(() => {
         // initial load
         refreshDataStores();
-    }, [refreshDataStores]);
+    }, []);
 
-    const createDataStore = async (key: string, dataStore: DataStoreCard) => {
-        await dataStoreServiceInstance.setItem(key, dataStore);
+    const createDataStore = async (dataStore: CreateDataStoreCard) => {
+        await dataStoreServiceInstance.setItem(dataStore);
         await refreshDataStores();
     }
 

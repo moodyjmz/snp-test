@@ -1,4 +1,4 @@
-import type { DataStoreCard } from '../types/data-store';
+import type { CreateDataStoreCard, DataStoreCard } from '../types/data-store';
 
 // to better simulate real async behavior
 // forcing the rest of the app to handle promises by default
@@ -15,9 +15,10 @@ export class DataStoreService {
         this.data = new Map<string, DataStoreCard>();
     }
 
-    async setItem(key: string, value: DataStoreCard): Promise<void> {
+    async setItem(value: CreateDataStoreCard): Promise<void> {
         await simulatedDelay(defaultDelay);
-        this.data.set(key, value);
+        const id = crypto.randomUUID(); // to keep this in a central place
+        this.data.set(id, { ...value, id });
     }
 
     async getItem(key: string): Promise<DataStoreCard | undefined> {
