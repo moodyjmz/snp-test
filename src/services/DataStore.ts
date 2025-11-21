@@ -26,6 +26,21 @@ export class DataStoreService {
         return this.data.get(key);
     }
 
+    async updateItem(key: string, value: CreateDataStoreCard): Promise<DataStoreCard | null> {
+        await simulatedDelay(defaultDelay);
+        
+        const existingItem = this.data.get(key);
+        if (!existingItem) return null;
+        
+        const updatedItem: DataStoreCard = {
+            ...value,
+            id: key, 
+        };
+        
+        this.data.set(key, updatedItem);
+        return updatedItem;
+    }
+
     async removeItem(key: string): Promise<void> {
         await simulatedDelay(defaultDelay);
         this.data.delete(key);
