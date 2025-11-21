@@ -1,6 +1,6 @@
 // hook for data store service
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import type { CreateDataStoreCard, DataStoreCard } from '../../../types/data-store';
 import { DataStoreService } from '../../../services/DataStore';
 // these paths would be better added to a path alias in a larger project
@@ -19,37 +19,37 @@ export const useDataStore = () => {
 
     // now because we are simulating an async call, we need to handle that
     // this should probably be wrapped in useCallback to avoid re-creating the function
-    const refreshDataStores = async () => {
+    const refreshDataStores = useCallback(async () => {
         const allDataStores = await dataStoreServiceInstance.getAll();
         setDataStores(allDataStores);
         // should really have some error handling here
         // plus loading, however as we doing in memory and
         // this will never happen, ignored
-    };
+    }, []);
 
     useEffect(() => {
         // initial load
         refreshDataStores();
     }, []);
 
-    const createDataStore = async (dataStore: CreateDataStoreCard) => {
+    const createDataStore = useCallback(async (dataStore: CreateDataStoreCard) => {
         await dataStoreServiceInstance.setItem(dataStore);
         await refreshDataStores();
-    }
+    }, []);
 
-    const deleteDataStore = async (key: string) => {
+    const deleteDataStore = useCallback(async (key: string) => {
         await dataStoreServiceInstance.removeItem(key);
         await refreshDataStores();
-    }
+    }, []);
 
-    const clearDataStores = async () => {
+    const clearDataStores = useCallback(async () => {
         await dataStoreServiceInstance.clear();
         await refreshDataStores();
-    }
+    }, []);
 
-    const getDataStore = async (key: string): Promise<DataStoreCard | undefined> => {
+    const getDataStore = useCallback(async (key: string): Promise<DataStoreCard | undefined> => {
         return await dataStoreServiceInstance.getItem(key);
-    }
+    }, [])
 
     return {
         dataStores,
