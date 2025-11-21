@@ -2,7 +2,7 @@
 
 A React-based CRUD application, simulating a very basic layout and service.
 
-It is quite rough and ready with scant attention to styling.
+It is quite rough and ready with scant attention to styling. I did consider letting AI at it with instructions to apply tailwind or so. However, I decided to to keep it basic.
 
 ## Getting Started
 
@@ -54,3 +54,4 @@ npm run build
 - **Single form component**: Handles both create and edit modes to reduce code duplication
 - **Type constants**: `DATA_STORE_TYPES` as single source of truth for supported storage types
 - **Error Handling**: None
+- **Styling**: No time, none
