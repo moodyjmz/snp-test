@@ -7,8 +7,8 @@ interface SelectProps {
 
 export const TypeMenu = ({ value, onChange }: SelectProps) => {
     return (
-        <select 
-            value={value} 
+        <select
+            value={value}
             onChange={e => onChange(e.target.value as DataStoreType)}
         >
             {DATA_STORE_TYPES.map(type => (

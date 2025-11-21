@@ -43,10 +43,13 @@ export const useDataStore = () => {
     [refreshDataStores]
   );
 
-  const deleteDataStore = useCallback(async (key: string) => {
-    await dataStoreServiceInstance.removeItem(key);
-    await refreshDataStores();
-  }, [refreshDataStores]);
+  const deleteDataStore = useCallback(
+    async (key: string) => {
+      await dataStoreServiceInstance.removeItem(key);
+      await refreshDataStores();
+    },
+    [refreshDataStores]
+  );
 
   const updateDataStore = useCallback(
     async (key: string, dataStore: CreateDataStoreCard) => {
